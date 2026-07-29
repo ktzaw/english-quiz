@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced English Tenses Quiz</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #1f2937;
+        }
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .progress-bar-transition { transition: width 1s linear, background-color 0.5s ease; }
+        .pulse-danger { animation: pulseDanger 1s infinite; }
+        @keyframes pulseDanger {
+            0%, 100% { background-color: #ef4444; }
+            50%       { background-color: #dc2626; }
+        }
+        input[type="text"] {
+            border-bottom: 2px solid #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-bottom-color: #2563eb;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.1);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div id="root" class="w-full max-w-2xl"></div>
+
+    <script type="text/babel">
+        const quizData = [
+            {
+                question: "Since we pivoted to a remote-first model last year, our productivity (increase) ________ steadily.",
+                answer: "has increased",
+                explanation: "Present Perfect ('has increased') is used because the action started in the past ('last year') and continues into the present."
+            },
+            {
+                question: "Last month, while the marketing team (conduct) ________ the consumer survey, they discovered a significant gap in the market.",
+                answer: "were conducting",
+                explanation: "Past Continuous ('were conducting') sets the background scene for the main event ('discovered') in the simple past."
+            },
+            {
+                question: "We realized then that our previous strategy (overlook) ________ a key demographic for years.",
+                answer: "had overlooked",
+                explanation: "Past Perfect ('had overlooked') is necessary here because the overlooking happened before they 'realized' it in the past."
+            },
+            {
+                question: "By the time the annual gala takes place in December, our lead developers (work) ________ on the 'Aegis' project for a full year.",
+                answer: "will have been working",
+                explanation: "Future Perfect Continuous ('will have been working') emphasizes the duration of an ongoing action up to a specific future point."
+            },
+            {
+                question: "We (hope) ________ to release the patch yesterday, but a server lag forced a delay.",
+                answer: "had hoped",
+                explanation: "Past Perfect ('had hoped') is often used with verbs like hope, expect, or intend to show a past plan that did not happen."
+            },
+            {
+                question: "It is vital that everyone (remain) ________ focused during this transition.",
+                answer: "remain",
+                explanation: "The Present Subjunctive ('remain', without the 's') is required in formal English after expressions like 'It is vital that...' or 'It is essential that...'."
+            },
+            {
+                question: "If we (stay) ________ the course, I am confident we will exceed our targets.",
+                answer: "stay",
+                explanation: "First Conditional ('stay' in present simple) is used to express a likely future result based on a real possibility."
+            },
+            {
+                question: "Our inventory management team (monitor) ________ the supply levels of the 'Autumn Essentials' line since the launch.",
+                answer: "has been monitoring",
+                explanation: "Present Perfect Continuous ('has been monitoring') shows an action that started in the past ('since the launch') and is still ongoing."
+            },
+            {
+                question: "Before we finalized the initial purchase order last quarter, I thought we (agree) ________ on a contingency volume of 15%.",
+                answer: "had agreed",
+                explanation: "Past Perfect ('had agreed') is needed because the agreement occurred before the finalization of the purchase order."
+            },
+            {
+                question: "Please let me know when you (be) ________ ready to organize an emergency shipment.",
+                answer: "are",
+                explanation: "Present Simple ('are') is used after time clauses like 'when' to refer to a future event."
+            },
+            {
+                question: "By the time the CEO arrived, the board (discuss) ________ the merger for three hours.",
+                answer: "had been discussing",
+                explanation: "Past Perfect Continuous ('had been discussing') emphasizes the duration of an activity leading up to another past event."
+            },
+            {
+                question: "I (write) ________ to you regarding the unexpected stock shortages we experienced last week.",
+                answer: "am writing",
+                explanation: "Present Continuous ('am writing') is the standard formal opening for an email to state the current purpose of the communication."
+            },
+            {
+                question: "If the marketing team had launched the campaign earlier, we (see) ________ higher conversion rates this quarter.",
+                answer: "would be seeing",
+                explanation: "This is a Mixed Conditional (Type 3/2). A past hypothetical condition ('had launched') results in a present hypothetical outcome ('would be seeing')."
+            },
+            {
+                question: "Hardly (we / start) ________ the presentation when the power went out in the conference room.",
+                answer: "had we started",
+                explanation: "Inversion is required after negative adverbials like 'Hardly' placed at the beginning of a sentence. Past Perfect ('had started') is used for the earlier action."
+            },
+            {
+                question: "The project manager was going to announce the delay yesterday, but she decided to wait until more data (be) ________ available.",
+                answer: "was",
+                explanation: "Simple Past ('was') is used here to maintain the sequence of tenses in a past narrative."
+            }
+        ];
+
+        /* ── helpers ─────────────────────────────────────────── */
+
+        const buildTxtContent = (answers, score, totalTime, timeLeft) => {
+            const now = new Date();
+            const dateStr = now.toLocaleString();
+            const timeTaken = totalTime - timeLeft;
+            const mins = Math.floor(timeTaken / 60);
+            const secs = timeTaken % 60;
+            const timeUsed = `${mins}m ${secs}s`;
+            const percentage = Math.round((score / quizData.length) * 100);
+
+            let txt = "";
+            txt += "╔══════════════════════════════════════════════════════════╗\n";
+            txt += "║         ADVANCED ENGLISH TENSES QUIZ — RESULTS           ║\n";
+            txt += "╚══════════════════════════════════════════════════════════╝\n\n";
+            txt += `Date        : ${dateStr}\n`;
+            txt += `Score       : ${score} / ${quizData.length}  (${percentage}%)\n`;
+            txt += `Time used   : ${timeLeft === 0 ? "Time ran out!" : timeUsed}\n`;
+            txt += `\n${"─".repeat(60)}\n\n`;
+
+            answers.forEach((a, i) => {
+                const status = a.correct ? "✓ CORRECT" : "✗ WRONG";
+                txt += `Q${String(i + 1).padStart(2, "0")}  ${status}\n`;
+                txt += `Question    : ${a.question}\n`;
+                txt += `Your answer : ${a.userAnswer || "(no answer)"}\n`;
+                if (!a.correct) {
+                    txt += `Correct ans : ${a.correctAnswer}\n`;
+                }
+                txt += `Explanation : ${a.explanation}\n`;
+                txt += `\n${"─".repeat(60)}\n\n`;
+            });
+
+            // pad skipped questions (time ran out before answering them all)
+            if (answers.length < quizData.length) {
+                for (let i = answers.length; i < quizData.length; i++) {
+                    txt += `Q${String(i + 1).padStart(2, "0")}  — NOT REACHED (time ran out)\n`;
+                    txt += `Question    : ${quizData[i].question}\n`;
+                    txt += `Correct ans : ${quizData[i].answer}\n`;
+                    txt += `\n${"─".repeat(60)}\n\n`;
+                }
+            }
+
+            return txt;
+        };
+
+        const triggerDownload = (content, filename) => {
+            const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+            const url  = URL.createObjectURL(blob);
+            const a    = document.createElement("a");
+            a.href     = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        };
+
+        /* ── main component ─────────────────────────────────── */
+
+        const App = () => {
+            const [currentQuestionIndex, setCurrentQuestionIndex] = React.useState(0);
+            const [score, setScore]                               = React.useState(0);
+            const [showResults, setShowResults]                   = React.useState(false);
+            const [userAnswer, setUserAnswer]                     = React.useState("");
+            const [isCorrect, setIsCorrect]                       = React.useState(null);
+            const [quizStarted, setQuizStarted]                   = React.useState(false);
+            const [answerSubmitted, setAnswerSubmitted]           = React.useState(false);
+
+            // accumulated answer log
+            const [answerLog, setAnswerLog] = React.useState([]);
+
+            // Timer
+            const TOTAL_TIME = 300;
+            const [timeLeft, setTimeLeft]     = React.useState(TOTAL_TIME);
+            const [timerActive, setTimerActive] = React.useState(false);
+
+            React.useEffect(() => {
+                let interval = null;
+                if (timerActive && timeLeft > 0) {
+                    interval = setInterval(() => setTimeLeft(t => t - 1), 1000);
+                } else if (timeLeft === 0 && !showResults) {
+                    handleTimeUp();
+                }
+                return () => clearInterval(interval);
+            }, [timerActive, timeLeft, showResults]);
+
+            const handleTimeUp = () => {
+                setTimerActive(false);
+                setShowResults(true);
+                // download with whatever was logged so far
+                setAnswerLog(prev => {
+                    const txt = buildTxtContent(prev, score, TOTAL_TIME, 0);
+                    const ts  = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+                    triggerDownload(txt, `quiz_results_${ts}.txt`);
+                    return prev;
+                });
+            };
+
+            const formatTime = (s) => {
+                const m = Math.floor(s / 60);
+                const sec = s % 60;
+                return `${m}:${sec < 10 ? "0" : ""}${sec}`;
+            };
+
+            const startQuiz = () => { setQuizStarted(true); setTimerActive(true); };
+
+            const handleAnswerSubmit = (e) => {
+                e.preventDefault();
+                if (answerSubmitted || !userAnswer.trim()) return;
+
+                setAnswerSubmitted(true);
+                const norm   = userAnswer.trim().toLowerCase();
+                const correct = norm === quizData[currentQuestionIndex].answer.toLowerCase();
+                setIsCorrect(correct);
+                if (correct) setScore(s => s + 1);
+
+                // log this answer immediately
+                const entry = {
+                    question     : quizData[currentQuestionIndex].question,
+                    userAnswer   : userAnswer.trim(),
+                    correctAnswer: quizData[currentQuestionIndex].answer,
+                    explanation  : quizData[currentQuestionIndex].explanation,
+                    correct,
+                };
+                setAnswerLog(prev => [...prev, entry]);
+            };
+
+            const nextQuestion = () => {
+                setUserAnswer("");
+                setIsCorrect(null);
+                setAnswerSubmitted(false);
+
+                if (currentQuestionIndex < quizData.length - 1) {
+                    setCurrentQuestionIndex(i => i + 1);
+                } else {
+                    setTimerActive(false);
+                    setShowResults(true);
+                    // download on quiz completion
+                    setAnswerLog(prev => {
+                        const finalScore = prev.filter(a => a.correct).length;
+                        const txt = buildTxtContent(prev, finalScore, TOTAL_TIME, timeLeft);
+                        const ts  = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+                        triggerDownload(txt, `quiz_results_${ts}.txt`);
+                        return prev;
+                    });
+                }
+            };
+
+            const restartQuiz = () => {
+                setCurrentQuestionIndex(0);
+                setScore(0);
+                setShowResults(false);
+                setUserAnswer("");
+                setIsCorrect(null);
+                setAnswerSubmitted(false);
+                setTimeLeft(TOTAL_TIME);
+                setQuizStarted(false);
+                setTimerActive(false);
+                setAnswerLog([]);
+            };
+
+            /* ── Screens ── */
+
+            if (!quizStarted) {
+                return (
+                    <div className="bg-white rounded-xl shadow-lg p-8 text-center fade-in">
+                        <h1 className="text-3xl font-bold mb-4 text-blue-600">Advanced English Tenses Challenge</h1>
+                        <p className="text-gray-600 mb-6 text-lg">
+                            Test your knowledge of nuanced English grammar. You have {formatTime(TOTAL_TIME)} to complete {quizData.length} questions.
+                        </p>
+                        <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8 text-left text-sm text-blue-800">
+                            <strong>Instructions:</strong>
+                            <ul className="list-disc ml-5 mt-2 space-y-1">
+                                <li>Read each sentence carefully.</li>
+                                <li>Type the correct verb form and click <strong>Check</strong>.</li>
+                                <li>The timer starts immediately after you click Begin.</li>
+                                <li>If time runs out, the quiz ends automatically.</li>
+                                <li>A <strong>.txt results file</strong> will download automatically when the quiz ends.</li>
+                            </ul>
+                        </div>
+                        <button
+                            onClick={startQuiz}
+                            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-md transition duration-300 transform hover:scale-105"
+                        >
+                            Begin Quiz
+                        </button>
+                    </div>
+                );
+            }
+
+            if (showResults) {
+                const percentage = Math.round((score / quizData.length) * 100);
+                let message = "";
+                if (percentage === 100) message = "Flawless! You have mastered advanced tenses.";
+                else if (percentage >= 80) message = "Excellent work! Solid grasp of complex grammar.";
+                else if (percentage >= 50) message = "Good effort. Review the explanations to improve.";
+                else message = "Keep practicing! These are challenging concepts.";
+
+                const handleManualDownload = () => {
+                    const finalScore = answerLog.filter(a => a.correct).length;
+                    const txt = buildTxtContent(answerLog, finalScore, TOTAL_TIME, timeLeft);
+                    const ts  = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+                    triggerDownload(txt, `quiz_results_${ts}.txt`);
+                };
+
+                return (
+                    <div className="bg-white rounded-xl shadow-lg p-8 text-center fade-in">
+                        <h2 className="text-3xl font-bold mb-2">Quiz Complete!</h2>
+
+                        {timeLeft === 0 && (
+                            <p className="text-red-500 font-semibold mb-4 bg-red-50 py-2 rounded">Time's Up!</p>
+                        )}
+
+                        <div className="my-8 relative flex justify-center items-center">
+                            <svg className="w-40 h-40 transform -rotate-90">
+                                <circle cx="80" cy="80" r="70" stroke="currentColor" strokeWidth="12" fill="transparent" className="text-gray-200" />
+                                <circle
+                                    cx="80" cy="80" r="70"
+                                    stroke="currentColor" strokeWidth="12" fill="transparent"
+                                    strokeDasharray={440}
+                                    strokeDashoffset={440 - (440 * percentage) / 100}
+                                    className={`${percentage >= 80 ? "text-green-500" : percentage >= 50 ? "text-yellow-500" : "text-red-500"} transition-all duration-1000 ease-out`}
+                                />
+                            </svg>
+                            <span className="absolute text-4xl font-bold text-gray-700">{percentage}%</span>
+                        </div>
+
+                        <p className="text-xl mb-2">You scored <span className="font-bold text-blue-600">{score}</span> out of {quizData.length}</p>
+                        <p className="text-gray-600 mb-6 italic">{message}</p>
+
+                        {/* Download notice */}
+                        <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-6 text-sm text-green-800 flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                            </svg>
+                            Your results file has been downloaded automatically.
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                            <button
+                                onClick={handleManualDownload}
+                                className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full shadow-md transition duration-300 flex items-center justify-center gap-2"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
+                                </svg>
+                                Download Results Again
+                            </button>
+                            <button
+                                onClick={restartQuiz}
+                                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full shadow-md transition duration-300"
+                            >
+                                Try Again
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            /* ── Question screen ── */
+            const question          = quizData[currentQuestionIndex];
+            const progressPercentage = (currentQuestionIndex / quizData.length) * 100;
+            const timePercentage    = (timeLeft / TOTAL_TIME) * 100;
+
+            let timerColorClass = "bg-blue-500";
+            if (timeLeft < 60) timerColorClass = "bg-yellow-500";
+            if (timeLeft < 15) timerColorClass = "pulse-danger";
+
+            return (
+                <div className="bg-white rounded-xl shadow-lg overflow-hidden fade-in">
+                    {/* Header */}
+                    <div className="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <div className="font-semibold text-gray-600 text-sm">
+                            Question {currentQuestionIndex + 1} of {quizData.length}
+                        </div>
+                        <div className={`font-mono font-bold text-lg px-3 py-1 rounded-md ${timeLeft < 15 ? "text-red-600 bg-red-100" : "text-gray-700 bg-gray-200"}`}>
+                            {formatTime(timeLeft)}
+                        </div>
+                    </div>
+
+                    {/* Timer bar */}
+                    <div className="w-full h-1.5 bg-gray-200">
+                        <div className={`h-full ${timerColorClass} progress-bar-transition`} style={{ width: `${timePercentage}%` }}></div>
+                    </div>
+
+                    <div className="p-6 md:p-8">
+                        {/* Question */}
+                        <h2 className="text-xl md:text-2xl font-semibold mb-8 text-gray-800 leading-relaxed min-h-[4rem]">
+                            {question.question.split("________").map((part, index, array) => (
+                                <React.Fragment key={index}>
+                                    {part}
+                                    {index !== array.length - 1 && (
+                                        <span className="inline-block border-b-2 border-gray-400 w-32 mx-2"></span>
+                                    )}
+                                </React.Fragment>
+                            ))}
+                        </h2>
+
+                        {/* Input */}
+                        <form onSubmit={handleAnswerSubmit} className="mb-8">
+                            <div className="flex flex-col sm:flex-row gap-4">
+                                <input
+                                    type="text"
+                                    value={userAnswer}
+                                    onChange={(e) => setUserAnswer(e.target.value)}
+                                    disabled={answerSubmitted}
+                                    placeholder="Type the correct verb form..."
+                                    className={`flex-grow px-4 py-3 text-lg bg-gray-50 border-t-0 border-l-0 border-r-0 rounded-t-md focus:bg-white transition-colors
+                                        ${answerSubmitted
+                                            ? isCorrect
+                                                ? "border-b-green-500 bg-green-50 text-green-800"
+                                                : "border-b-red-500 bg-red-50 text-red-800"
+                                            : ""
+                                        }`}
+                                    autoComplete="off"
+                                    autoFocus
+                                />
+                                {!answerSubmitted && (
+                                    <button
+                                        type="submit"
+                                        disabled={!userAnswer.trim()}
+                                        className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold py-3 px-8 rounded-lg shadow transition duration-200"
+                                    >
+                                        Check
+                                    </button>
+                                )}
+                            </div>
+                        </form>
+
+                        {/* Feedback */}
+                        <div className={`transition-all duration-500 ease-in-out overflow-hidden ${answerSubmitted ? "max-h-60 opacity-100 mt-6" : "max-h-0 opacity-0"}`}>
+                            <div className={`p-5 rounded-lg border-l-4 mb-6 ${isCorrect ? "bg-green-50 border-green-500" : "bg-red-50 border-red-500"}`}>
+                                <h4 className={`font-bold mb-2 ${isCorrect ? "text-green-800" : "text-red-800"}`}>
+                                    {isCorrect ? "Correct!" : `Incorrect. The correct answer is '${question.answer}'.`}
+                                </h4>
+                                <p className="text-gray-700 text-sm leading-relaxed">{question.explanation}</p>
+                            </div>
+
+                            <button
+                                onClick={nextQuestion}
+                                className="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 rounded-lg shadow transition duration-200"
+                            >
+                                {currentQuestionIndex < quizData.length - 1 ? "Next Question" : "View Results"}
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Overall progress bar */}
+                    <div className="w-full h-1 bg-gray-100">
+                        <div className="h-full bg-green-400 transition-all duration-500" style={{ width: `${progressPercentage}%` }}></div>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(<App />);
+    </script>
+</body>
+</html>
