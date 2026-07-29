@@ -25,141 +25,162 @@
             0%, 100% { background-color: #ef4444; }
             50%       { background-color: #dc2626; }
         }
-        input[type="text"] {
-            border-bottom: 2px solid #cbd5e1;
-            transition: all 0.3s ease;
-        }
-        input[type="text"]:focus {
-            outline: none;
-            border-bottom-color: #2563eb;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.1);
-        }
+        input[type="text"] { border-bottom: 2px solid #cbd5e1; transition: all 0.3s ease; }
+        input[type="text"]:focus { outline: none; border-bottom-color: #2563eb; box-shadow: 0 4px 6px -1px rgba(37,99,235,0.1); }
     </style>
 </head>
 <body class="flex items-center justify-center min-h-screen p-4">
-    <div id="root" class="w-full max-w-2xl"></div>
+    <div id="root" class="w-full max-w-3xl"></div>
 
     <script type="text/babel">
+
+        /* ═══════════════════════════════════════════════════════
+           QUIZ DATA
+        ═══════════════════════════════════════════════════════ */
         const quizData = [
-            {
-                question: "Since we pivoted to a remote-first model last year, our productivity (increase) ________ steadily.",
-                answer: "has increased",
-                explanation: "Present Perfect ('has increased') is used because the action started in the past ('last year') and continues into the present."
-            },
-            {
-                question: "Last month, while the marketing team (conduct) ________ the consumer survey, they discovered a significant gap in the market.",
-                answer: "were conducting",
-                explanation: "Past Continuous ('were conducting') sets the background scene for the main event ('discovered') in the simple past."
-            },
-            {
-                question: "We realized then that our previous strategy (overlook) ________ a key demographic for years.",
-                answer: "had overlooked",
-                explanation: "Past Perfect ('had overlooked') is necessary here because the overlooking happened before they 'realized' it in the past."
-            },
-            {
-                question: "By the time the annual gala takes place in December, our lead developers (work) ________ on the 'Aegis' project for a full year.",
-                answer: "will have been working",
-                explanation: "Future Perfect Continuous ('will have been working') emphasizes the duration of an ongoing action up to a specific future point."
-            },
-            {
-                question: "We (hope) ________ to release the patch yesterday, but a server lag forced a delay.",
-                answer: "had hoped",
-                explanation: "Past Perfect ('had hoped') is often used with verbs like hope, expect, or intend to show a past plan that did not happen."
-            },
-            {
-                question: "It is vital that everyone (remain) ________ focused during this transition.",
-                answer: "remain",
-                explanation: "The Present Subjunctive ('remain', without the 's') is required in formal English after expressions like 'It is vital that...' or 'It is essential that...'."
-            },
-            {
-                question: "If we (stay) ________ the course, I am confident we will exceed our targets.",
-                answer: "stay",
-                explanation: "First Conditional ('stay' in present simple) is used to express a likely future result based on a real possibility."
-            },
-            {
-                question: "Our inventory management team (monitor) ________ the supply levels of the 'Autumn Essentials' line since the launch.",
-                answer: "has been monitoring",
-                explanation: "Present Perfect Continuous ('has been monitoring') shows an action that started in the past ('since the launch') and is still ongoing."
-            },
-            {
-                question: "Before we finalized the initial purchase order last quarter, I thought we (agree) ________ on a contingency volume of 15%.",
-                answer: "had agreed",
-                explanation: "Past Perfect ('had agreed') is needed because the agreement occurred before the finalization of the purchase order."
-            },
-            {
-                question: "Please let me know when you (be) ________ ready to organize an emergency shipment.",
-                answer: "are",
-                explanation: "Present Simple ('are') is used after time clauses like 'when' to refer to a future event."
-            },
-            {
-                question: "By the time the CEO arrived, the board (discuss) ________ the merger for three hours.",
-                answer: "had been discussing",
-                explanation: "Past Perfect Continuous ('had been discussing') emphasizes the duration of an activity leading up to another past event."
-            },
-            {
-                question: "I (write) ________ to you regarding the unexpected stock shortages we experienced last week.",
-                answer: "am writing",
-                explanation: "Present Continuous ('am writing') is the standard formal opening for an email to state the current purpose of the communication."
-            },
-            {
-                question: "If the marketing team had launched the campaign earlier, we (see) ________ higher conversion rates this quarter.",
-                answer: "would be seeing",
-                explanation: "This is a Mixed Conditional (Type 3/2). A past hypothetical condition ('had launched') results in a present hypothetical outcome ('would be seeing')."
-            },
-            {
-                question: "Hardly (we / start) ________ the presentation when the power went out in the conference room.",
-                answer: "had we started",
-                explanation: "Inversion is required after negative adverbials like 'Hardly' placed at the beginning of a sentence. Past Perfect ('had started') is used for the earlier action."
-            },
-            {
-                question: "The project manager was going to announce the delay yesterday, but she decided to wait until more data (be) ________ available.",
-                answer: "was",
-                explanation: "Simple Past ('was') is used here to maintain the sequence of tenses in a past narrative."
-            }
+            { question: "By the time the new fiscal year begins next month, our marketing team ________ on the rebranding strategy for over six months.", options: ["will work","will have been working","will be working","has been working"], answer: "will have been working", explanation: "Future Perfect Continuous is used to emphasize the duration of an ongoing action up to a specific point in the future ('next month')." },
+            { question: "If the board of directors ________ the proposed budget last quarter, we wouldn't be facing these financial constraints now.", options: ["approved","had approved","would have approved","have approved"], answer: "had approved", explanation: "This is a Mixed Conditional (Type 3/2). A hypothetical past condition ('had approved') results in a present hypothetical outcome." },
+            { question: "The CEO ________ the quarterly results to the shareholders when the teleprompter suddenly malfunctioned.", options: ["was presenting","presented","had presented","has been presenting"], answer: "was presenting", explanation: "Past Continuous is used for an action that was ongoing in the past when it was interrupted by another action (the malfunction)." },
+            { question: "We usually source our raw materials locally, but this month we ________ them from an overseas supplier due to the strike.", options: ["are importing","import","have imported","will import"], answer: "are importing", explanation: "Present Continuous is used for temporary situations or routines that are different from the usual practice." },
+            { question: "Hardly ________ the merger negotiations when the news leaked to the press.", options: ["we had started","had we started","did we start","we started"], answer: "had we started", explanation: "Inversion is required after negative adverbials like 'Hardly' placed at the beginning of a sentence. Past Perfect is used for the earlier action." },
+            { question: "Our competitors ________ a similar software solution for months, but they still haven't announced a release date.", options: ["are developing","developed","have been developing","had developed"], answer: "have been developing", explanation: "Present Perfect Continuous highlights an action that began in the past and is still ongoing, especially when focusing on the duration ('for months')." },
+            { question: "The project manager ________ to launch the new app yesterday, but a critical bug was discovered during final testing.", options: ["was going","has gone","would go","had been going"], answer: "was going", explanation: "'Was going to' (future-in-the-past) is used to express a past intention or plan that did not happen." },
+            { question: "It is crucial that the lead auditor ________ all financial records before the end of the week.", options: ["reviews","review","reviewed","will review"], answer: "review", explanation: "The Present Subjunctive ('review' without 's') is used in formal English after expressions of importance or necessity like 'It is crucial that'." },
+            { question: "By 2028, industry analysts predict that artificial intelligence ________ the majority of routine administrative tasks.", options: ["will replace","will have replaced","is replacing","has replaced"], answer: "will have replaced", explanation: "Future Perfect is used to state that an action will be completed before a specific time in the future ('By 2028')." },
+            { question: "Whenever the previous director held a staff meeting, she ________ always start by acknowledging team achievements.", options: ["would","used to","had","was"], answer: "would", explanation: "'Would' can be used to describe typical, habitual behaviors or routines in the past." },
+            { question: "The logistics department ________ the supply chain issues for weeks before the CEO finally intervened.", options: ["has been analyzing","had been analyzing","was analyzing","analyzed"], answer: "had been analyzing", explanation: "Past Perfect Continuous is used for an ongoing action in the past that happened before another past event (the CEO intervening)." },
+            { question: "I ________ to the supplier all morning, but their phone line seems to be completely down.", options: ["am trying to get through","have been trying to get through","tried to get through","had tried to get through"], answer: "have been trying to get through", explanation: "Present Perfect Continuous shows an action that started in the past and continues to the present, often implying frustration or repeated effort." },
+            { question: "Once the new safety protocols ________, we will resume manufacturing operations immediately.", options: ["will be implemented","are implemented","have implemented","were implemented"], answer: "are implemented", explanation: "Present Simple (passive) is used in time clauses (after 'once', 'when', etc.) to refer to a future event." },
+            { question: "The client ________ the proposal terms very closely, so I don't think we should try to sneak in any hidden fees.", options: ["is examining","examines","has examined","was examining"], answer: "is examining", explanation: "Present Continuous is used here to describe a current, ongoing action that is highly relevant to the immediate situation." },
+            { question: "They ________ to open a new branch in Tokyo for years, and they finally secured the funding last month.", options: ["hope","have been hoping","were hoping","had been hoping"], answer: "had been hoping", explanation: "Past Perfect Continuous describes an ongoing desire or action that led up to a specific past event ('secured the funding')." },
+            { question: "The legal team ________ the contract draft right now to ensure there are no compliance issues.", options: ["is reviewing","reviews","has reviewed","will review"], answer: "is reviewing", explanation: "Present Continuous is used for actions happening at the exact moment of speaking." },
+            { question: "I ________ the quarterly report by Friday afternoon, so we can discuss it at Monday's meeting.", options: ["will have finished","will finish","am finishing","have finished"], answer: "will have finished", explanation: "Future Perfect indicates that an action will be completed prior to a specific point in the future ('by Friday afternoon')." },
+            { question: "Before the company adopted agile methodologies, the development cycles ________ much longer.", options: ["have been","were being","had been","are"], answer: "had been", explanation: "Past Perfect is used to show a state or action that existed before another specific past event." },
+            { question: "The sales figures ________ a steady decline over the last three quarters, which is very concerning.", options: ["are showing","showed","have shown","had shown"], answer: "have shown", explanation: "Present Perfect connects a past trend ('over the last three quarters') to the present moment, emphasizing its current relevance." },
+            { question: "If we ________ more competitive pricing, we might have won the government contract.", options: ["offered","have offered","had offered","were offering"], answer: "had offered", explanation: "Third Conditional ('had offered') is used to express a hypothetical situation in the past and its past consequence." }
         ];
 
-        /* ── helpers ─────────────────────────────────────────── */
+        const part2Data = {
+            options: [
+                { id: 'A', text: "A planned action in the past that didn't happen (Future-in-the-past)." },
+                { id: 'B', text: "A completed action that would have changed the present (Third Conditional)." },
+                { id: 'C', text: "An ongoing action leading up to a specific point in the past." },
+                { id: 'D', text: "A state or action that will be completed by a specific future point." },
+                { id: 'E', text: "A continuous action happening around the current moment." }
+            ],
+            answers: { 1: 'C', 2: 'A', 3: 'E', 4: 'D', 5: 'B' }
+        };
 
-        const buildTxtContent = (answers, score, totalTime, timeLeft) => {
-            const now = new Date();
-            const dateStr = now.toLocaleString();
-            const timeTaken = totalTime - timeLeft;
-            const mins = Math.floor(timeTaken / 60);
-            const secs = timeTaken % 60;
-            const timeUsed = `${mins}m ${secs}s`;
-            const percentage = Math.round((score / quizData.length) * 100);
+        const part3Data = [
+            { id: 1, verb: "increase",  answers: ["has increased","has been increasing"] },
+            { id: 2, verb: "conduct",   answers: ["were conducting"] },
+            { id: 3, verb: "realize",   answers: ["realized"] },
+            { id: 4, verb: "overlook",  answers: ["had overlooked"] },
+            { id: 5, verb: "work",      answers: ["will have been working"] },
+            { id: 6, verb: "hope",      answers: ["had hoped"] },
+            { id: 7, verb: "remain",    answers: ["remain"] },
+            { id: 8, verb: "stay",      answers: ["stay"] }
+        ];
+
+        const part4Data = [
+            { id: 1, error: "I write",                answers: ["am writing","i am writing"] },
+            { id: 2, error: "is monitoring",          answers: ["has been monitoring"] },
+            { id: 3, error: "we are agreeing",        answers: ["had agreed","we had agreed"] },
+            { id: 4, error: "you will have been ready", answers: ["are ready","will be ready","you are ready","you will be ready"] }
+        ];
+
+        /* ═══════════════════════════════════════════════════════
+           DOWNLOAD HELPERS
+        ═══════════════════════════════════════════════════════ */
+        const LINE  = "─".repeat(62);
+        const DLINE = "═".repeat(62);
+
+        const checkTextAnswer = (userInput, validAnswers) => {
+            const clean = (userInput || "").trim().toLowerCase();
+            return validAnswers.some(a => a.toLowerCase() === clean);
+        };
+
+        const buildTxtContent = ({ p1Log, p2Answers, p3Answers, p4Answers,
+                                    scoreP1, scoreP2, scoreP3, scoreP4,
+                                    TOTAL_TIME, timeLeft }) => {
+            const now        = new Date();
+            const dateStr    = now.toLocaleString();
+            const totalScore = scoreP1 + scoreP2 + scoreP3 + scoreP4;
+            const maxScore   = 37; // 20+5+8+4
+            const percentage = Math.round((totalScore / maxScore) * 100);
+            const timeTaken  = TOTAL_TIME - timeLeft;
+            const mins       = Math.floor(timeTaken / 60);
+            const secs       = timeTaken % 60;
+            const timeUsed   = timeLeft === 0 ? "Time ran out!" : `${mins}m ${secs}s`;
 
             let txt = "";
-            txt += "╔══════════════════════════════════════════════════════════╗\n";
-            txt += "║         ADVANCED ENGLISH TENSES QUIZ — RESULTS           ║\n";
-            txt += "╚══════════════════════════════════════════════════════════╝\n\n";
+            txt += `╔${DLINE}╗\n`;
+            txt += `║   COMPREHENSIVE TENSE MASTERY ASSESSMENT — RESULTS${" ".repeat(11)}║\n`;
+            txt += `╚${DLINE}╝\n\n`;
             txt += `Date        : ${dateStr}\n`;
-            txt += `Score       : ${score} / ${quizData.length}  (${percentage}%)\n`;
-            txt += `Time used   : ${timeLeft === 0 ? "Time ran out!" : timeUsed}\n`;
-            txt += `\n${"─".repeat(60)}\n\n`;
+            txt += `Total Score : ${totalScore} / ${maxScore}  (${percentage}%)\n`;
+            txt += `Time Used   : ${timeUsed}\n`;
+            txt += `\n${LINE}\n\n`;
 
-            answers.forEach((a, i) => {
-                const status = a.correct ? "✓ CORRECT" : "✗ WRONG";
-                txt += `Q${String(i + 1).padStart(2, "0")}  ${status}\n`;
-                txt += `Question    : ${a.question}\n`;
-                txt += `Your answer : ${a.userAnswer || "(no answer)"}\n`;
-                if (!a.correct) {
-                    txt += `Correct ans : ${a.correctAnswer}\n`;
-                }
-                txt += `Explanation : ${a.explanation}\n`;
-                txt += `\n${"─".repeat(60)}\n\n`;
-            });
-
-            // pad skipped questions (time ran out before answering them all)
-            if (answers.length < quizData.length) {
-                for (let i = answers.length; i < quizData.length; i++) {
-                    txt += `Q${String(i + 1).padStart(2, "0")}  — NOT REACHED (time ran out)\n`;
-                    txt += `Question    : ${quizData[i].question}\n`;
-                    txt += `Correct ans : ${quizData[i].answer}\n`;
-                    txt += `\n${"─".repeat(60)}\n\n`;
+            /* ── Part 1 ── */
+            txt += `PART 1: MULTIPLE CHOICE  [${scoreP1} / 20]\n${LINE}\n\n`;
+            if (p1Log.length === 0) {
+                txt += "(Not attempted)\n\n";
+            } else {
+                p1Log.forEach((entry, i) => {
+                    const status = entry.correct ? "✓ CORRECT" : "✗ WRONG";
+                    txt += `Q${String(i + 1).padStart(2, "0")}  ${status}\n`;
+                    txt += `Question    : ${entry.question}\n`;
+                    txt += `Your answer : ${entry.selectedOption}\n`;
+                    if (!entry.correct) txt += `Correct ans : ${entry.correctAnswer}\n`;
+                    txt += `Explanation : ${entry.explanation}\n\n`;
+                });
+                if (p1Log.length < quizData.length) {
+                    txt += `(Questions ${p1Log.length + 1}–${quizData.length} not reached — time ran out)\n\n`;
                 }
             }
 
+            /* ── Part 2 ── */
+            txt += `${LINE}\nPART 2: STRATEGIC ANALYSIS  [${scoreP2} / 5]\n${LINE}\n\n`;
+            const p2Labels = {
+                1: "had been negotiating",
+                2: "were going to launch",
+                3: "is finalizing",
+                4: "will have captured",
+                5: "had approved"
+            };
+            [1,2,3,4,5].forEach(k => {
+                const userAns  = p2Answers[k] || "(not answered)";
+                const correct  = part2Data.answers[k];
+                const isRight  = userAns === correct;
+                txt += `Item ${k}  ${isRight ? "✓" : "✗"}  Verb: "${p2Labels[k]}"\n`;
+                txt += `  Your answer : ${userAns}  |  Correct: ${correct}\n`;
+                txt += `  Function    : ${part2Data.options.find(o => o.id === correct).text}\n\n`;
+            });
+
+            /* ── Part 3 ── */
+            txt += `${LINE}\nPART 3: QUARTERLY UPDATE MEMO  [${scoreP3} / 8]\n${LINE}\n\n`;
+            part3Data.forEach(item => {
+                const userAns = p3Answers[item.id] || "(not answered)";
+                const isRight = checkTextAnswer(userAns, item.answers);
+                txt += `Blank (${item.id})  ${isRight ? "✓" : "✗"}  Verb: (${item.verb})\n`;
+                txt += `  Your answer : ${userAns}\n`;
+                if (!isRight) txt += `  Correct ans : ${item.answers[0]}\n`;
+                txt += "\n";
+            });
+
+            /* ── Part 4 ── */
+            txt += `${LINE}\nPART 4: THE EDITING SUITE  [${scoreP4} / 4]\n${LINE}\n\n`;
+            part4Data.forEach(item => {
+                const userAns = p4Answers[item.id] || "(not answered)";
+                const isRight = checkTextAnswer(userAns, item.answers);
+                txt += `Error [${item.id}]  ${isRight ? "✓" : "✗"}  "${item.error}"\n`;
+                txt += `  Your answer : ${userAns}\n`;
+                if (!isRight) txt += `  Correct ans : ${item.answers[0]}\n`;
+                txt += "\n";
+            });
+
+            txt += `${LINE}\nEND OF REPORT\n`;
             return txt;
         };
 
@@ -175,45 +196,102 @@
             URL.revokeObjectURL(url);
         };
 
-        /* ── main component ─────────────────────────────────── */
+        const makeFilename = () => {
+            const ts = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+            return `assessment_results_${ts}.txt`;
+        };
 
+        /* ═══════════════════════════════════════════════════════
+           MAIN COMPONENT
+        ═══════════════════════════════════════════════════════ */
         const App = () => {
-            const [currentQuestionIndex, setCurrentQuestionIndex] = React.useState(0);
-            const [score, setScore]                               = React.useState(0);
-            const [showResults, setShowResults]                   = React.useState(false);
-            const [userAnswer, setUserAnswer]                     = React.useState("");
-            const [isCorrect, setIsCorrect]                       = React.useState(null);
-            const [quizStarted, setQuizStarted]                   = React.useState(false);
-            const [answerSubmitted, setAnswerSubmitted]           = React.useState(false);
+            const [appState, setAppState] = React.useState('intro');
 
-            // accumulated answer log
-            const [answerLog, setAnswerLog] = React.useState([]);
-
-            // Timer
-            const TOTAL_TIME = 300;
-            const [timeLeft, setTimeLeft]     = React.useState(TOTAL_TIME);
+            const TOTAL_TIME = 1500;
+            const [timeLeft, setTimeLeft]       = React.useState(TOTAL_TIME);
             const [timerActive, setTimerActive] = React.useState(false);
 
+            /* scores */
+            const [scoreP1, setScoreP1] = React.useState(0);
+            const [scoreP2, setScoreP2] = React.useState(0);
+            const [scoreP3, setScoreP3] = React.useState(0);
+            const [scoreP4, setScoreP4] = React.useState(0);
+
+            /* Part 1 */
+            const [currentQuestionIndex, setCurrentQuestionIndex] = React.useState(0);
+            const [selectedOption,       setSelectedOption]       = React.useState("");
+            const [isCorrect,            setIsCorrect]            = React.useState(null);
+            const [answerSubmitted,      setAnswerSubmitted]      = React.useState(false);
+            const [p1Log,                setP1Log]                = React.useState([]); // ← answer log
+
+            /* Part 2 */
+            const [p2Answers,   setP2Answers]   = React.useState({ 1:'', 2:'', 3:'', 4:'', 5:'' });
+            const [p2Submitted, setP2Submitted] = React.useState(false);
+
+            /* Part 3 */
+            const [p3Answers,   setP3Answers]   = React.useState({ 1:'', 2:'', 3:'', 4:'', 5:'', 6:'', 7:'', 8:'' });
+            const [p3Submitted, setP3Submitted] = React.useState(false);
+
+            /* Part 4 */
+            const [p4Answers,   setP4Answers]   = React.useState({ 1:'', 2:'', 3:'', 4:'' });
+            const [p4Submitted, setP4Submitted] = React.useState(false);
+
+            /* Timer */
             React.useEffect(() => {
                 let interval = null;
                 if (timerActive && timeLeft > 0) {
                     interval = setInterval(() => setTimeLeft(t => t - 1), 1000);
-                } else if (timeLeft === 0 && !showResults) {
+                } else if (timeLeft === 0 && appState !== 'results') {
                     handleTimeUp();
                 }
                 return () => clearInterval(interval);
-            }, [timerActive, timeLeft, showResults]);
+            }, [timerActive, timeLeft, appState]);
+
+            /* Collect snapshot refs for time-up download */
+            const p2Ref = React.useRef(p2Answers);
+            const p3Ref = React.useRef(p3Answers);
+            const p4Ref = React.useRef(p4Answers);
+            const s1Ref = React.useRef(scoreP1);
+            const s2Ref = React.useRef(scoreP2);
+            const s3Ref = React.useRef(scoreP3);
+            const s4Ref = React.useRef(scoreP4);
+            const p1LogRef = React.useRef(p1Log);
+
+            React.useEffect(() => { p2Ref.current = p2Answers; }, [p2Answers]);
+            React.useEffect(() => { p3Ref.current = p3Answers; }, [p3Answers]);
+            React.useEffect(() => { p4Ref.current = p4Answers; }, [p4Answers]);
+            React.useEffect(() => { s1Ref.current = scoreP1; }, [scoreP1]);
+            React.useEffect(() => { s2Ref.current = scoreP2; }, [scoreP2]);
+            React.useEffect(() => { s3Ref.current = scoreP3; }, [scoreP3]);
+            React.useEffect(() => { s4Ref.current = scoreP4; }, [scoreP4]);
+            React.useEffect(() => { p1LogRef.current = p1Log; }, [p1Log]);
+
+            const downloadResults = (tLeft) => {
+                const txt = buildTxtContent({
+                    p1Log:    p1LogRef.current,
+                    p2Answers: p2Ref.current,
+                    p3Answers: p3Ref.current,
+                    p4Answers: p4Ref.current,
+                    scoreP1:  s1Ref.current,
+                    scoreP2:  s2Ref.current,
+                    scoreP3:  s3Ref.current,
+                    scoreP4:  s4Ref.current,
+                    TOTAL_TIME,
+                    timeLeft: tLeft
+                });
+                triggerDownload(txt, makeFilename());
+            };
 
             const handleTimeUp = () => {
                 setTimerActive(false);
-                setShowResults(true);
-                // download with whatever was logged so far
-                setAnswerLog(prev => {
-                    const txt = buildTxtContent(prev, score, TOTAL_TIME, 0);
-                    const ts  = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-                    triggerDownload(txt, `quiz_results_${ts}.txt`);
-                    return prev;
-                });
+                setAppState('results');
+                downloadResults(0);
+            };
+
+            const finishAssessment = () => {
+                setTimerActive(false);
+                setAppState('results');
+                downloadResults(timeLeft);
             };
 
             const formatTime = (s) => {
@@ -222,130 +300,374 @@
                 return `${m}:${sec < 10 ? "0" : ""}${sec}`;
             };
 
-            const startQuiz = () => { setQuizStarted(true); setTimerActive(true); };
-
-            const handleAnswerSubmit = (e) => {
-                e.preventDefault();
-                if (answerSubmitted || !userAnswer.trim()) return;
-
-                setAnswerSubmitted(true);
-                const norm   = userAnswer.trim().toLowerCase();
-                const correct = norm === quizData[currentQuestionIndex].answer.toLowerCase();
-                setIsCorrect(correct);
-                if (correct) setScore(s => s + 1);
-
-                // log this answer immediately
-                const entry = {
-                    question     : quizData[currentQuestionIndex].question,
-                    userAnswer   : userAnswer.trim(),
-                    correctAnswer: quizData[currentQuestionIndex].answer,
-                    explanation  : quizData[currentQuestionIndex].explanation,
-                    correct,
-                };
-                setAnswerLog(prev => [...prev, entry]);
-            };
-
-            const nextQuestion = () => {
-                setUserAnswer("");
-                setIsCorrect(null);
-                setAnswerSubmitted(false);
-
-                if (currentQuestionIndex < quizData.length - 1) {
-                    setCurrentQuestionIndex(i => i + 1);
-                } else {
-                    setTimerActive(false);
-                    setShowResults(true);
-                    // download on quiz completion
-                    setAnswerLog(prev => {
-                        const finalScore = prev.filter(a => a.correct).length;
-                        const txt = buildTxtContent(prev, finalScore, TOTAL_TIME, timeLeft);
-                        const ts  = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-                        triggerDownload(txt, `quiz_results_${ts}.txt`);
-                        return prev;
-                    });
-                }
-            };
-
             const restartQuiz = () => {
-                setCurrentQuestionIndex(0);
-                setScore(0);
-                setShowResults(false);
-                setUserAnswer("");
-                setIsCorrect(null);
-                setAnswerSubmitted(false);
-                setTimeLeft(TOTAL_TIME);
-                setQuizStarted(false);
-                setTimerActive(false);
-                setAnswerLog([]);
+                setAppState('intro'); setTimeLeft(TOTAL_TIME); setTimerActive(false);
+                setScoreP1(0); setScoreP2(0); setScoreP3(0); setScoreP4(0);
+                setCurrentQuestionIndex(0); setSelectedOption(""); setIsCorrect(null); setAnswerSubmitted(false);
+                setP1Log([]);
+                setP2Answers({ 1:'', 2:'', 3:'', 4:'', 5:'' }); setP2Submitted(false);
+                setP3Answers({ 1:'', 2:'', 3:'', 4:'', 5:'', 6:'', 7:'', 8:'' }); setP3Submitted(false);
+                setP4Answers({ 1:'', 2:'', 3:'', 4:'' }); setP4Submitted(false);
             };
 
-            /* ── Screens ── */
+            /* ── INTRO ── */
+            const renderIntro = () => (
+                <div className="bg-white rounded-xl shadow-lg p-8 text-center fade-in max-w-2xl mx-auto">
+                    <h1 className="text-3xl font-bold mb-4 text-blue-600">Comprehensive Tense Mastery Assessment</h1>
+                    <p className="text-gray-600 mb-6 text-lg">
+                        Test your knowledge of nuanced English grammar across 4 professional contexts. You have {formatTime(TOTAL_TIME)} to complete all sections.
+                    </p>
+                    <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-4 text-left text-sm text-blue-800 space-y-2">
+                        <strong>Assessment Breakdown:</strong>
+                        <ul className="list-disc ml-5 space-y-1">
+                            <li><strong>Part 1:</strong> 20 Multiple Choice Questions</li>
+                            <li><strong>Part 2:</strong> Strategic Analysis (Reading &amp; Matching)</li>
+                            <li><strong>Part 3:</strong> Quarterly Update (Fill-in-the-blanks)</li>
+                            <li><strong>Part 4:</strong> The Editing Suite (Email Correction)</li>
+                        </ul>
+                    </div>
+                    <div className="bg-green-50 border-l-4 border-green-500 p-3 mb-8 text-left text-sm text-green-800">
+                        📄 A detailed <strong>.txt results file</strong> will download automatically when the assessment ends.
+                    </div>
+                    <button
+                        onClick={() => { setAppState('p1'); setTimerActive(true); }}
+                        className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-md transition duration-300 transform hover:scale-105"
+                    >
+                        Begin Assessment
+                    </button>
+                </div>
+            );
 
-            if (!quizStarted) {
+            /* ── PART 1 ── */
+            const renderPart1 = () => {
+                const question = quizData[currentQuestionIndex];
                 return (
-                    <div className="bg-white rounded-xl shadow-lg p-8 text-center fade-in">
-                        <h1 className="text-3xl font-bold mb-4 text-blue-600">Advanced English Tenses Challenge</h1>
-                        <p className="text-gray-600 mb-6 text-lg">
-                            Test your knowledge of nuanced English grammar. You have {formatTime(TOTAL_TIME)} to complete {quizData.length} questions.
-                        </p>
-                        <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8 text-left text-sm text-blue-800">
-                            <strong>Instructions:</strong>
-                            <ul className="list-disc ml-5 mt-2 space-y-1">
-                                <li>Read each sentence carefully.</li>
-                                <li>Type the correct verb form and click <strong>Check</strong>.</li>
-                                <li>The timer starts immediately after you click Begin.</li>
-                                <li>If time runs out, the quiz ends automatically.</li>
-                                <li>A <strong>.txt results file</strong> will download automatically when the quiz ends.</li>
-                            </ul>
-                        </div>
-                        <button
-                            onClick={startQuiz}
-                            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-md transition duration-300 transform hover:scale-105"
-                        >
-                            Begin Quiz
-                        </button>
+                    <div className="p-6 md:p-8 fade-in">
+                        <h2 className="text-sm uppercase tracking-widest text-blue-500 font-bold mb-2">Part 1: Multiple Choice</h2>
+                        <h3 className="text-xl md:text-2xl font-semibold mb-8 text-gray-800 leading-relaxed min-h-[4rem]">
+                            {question.question.split('________').map((part, index, array) => (
+                                <React.Fragment key={index}>
+                                    {part}
+                                    {index !== array.length - 1 && (
+                                        <span className="inline-block border-b-2 border-gray-400 w-32 mx-2"></span>
+                                    )}
+                                </React.Fragment>
+                            ))}
+                        </h3>
+
+                        <form onSubmit={(e) => {
+                            e.preventDefault();
+                            if (answerSubmitted || !selectedOption) return;
+                            setAnswerSubmitted(true);
+                            const correct = selectedOption === question.answer;
+                            setIsCorrect(correct);
+                            if (correct) setScoreP1(prev => prev + 1);
+                            /* log this answer */
+                            setP1Log(prev => [...prev, {
+                                question:      question.question,
+                                selectedOption,
+                                correctAnswer: question.answer,
+                                explanation:   question.explanation,
+                                correct
+                            }]);
+                        }} className="mb-8">
+                            <div className="flex flex-col gap-3">
+                                {question.options.map((option, index) => {
+                                    let labelClass = "flex items-center p-4 border rounded-lg cursor-pointer transition-colors duration-200 ";
+                                    if (!answerSubmitted) {
+                                        labelClass += selectedOption === option
+                                            ? "border-blue-500 bg-blue-50 text-blue-700"
+                                            : "border-gray-200 hover:bg-gray-50 text-gray-700";
+                                    } else {
+                                        if (option === question.answer)       labelClass += "border-green-500 bg-green-50 text-green-800 font-semibold";
+                                        else if (selectedOption === option)   labelClass += "border-red-500 bg-red-50 text-red-800";
+                                        else                                  labelClass += "border-gray-200 text-gray-400 opacity-60";
+                                        labelClass += " cursor-default";
+                                    }
+                                    return (
+                                        <label key={index} className={labelClass}>
+                                            <input type="radio" name="quizOption" value={option}
+                                                checked={selectedOption === option}
+                                                onChange={(e) => !answerSubmitted && setSelectedOption(e.target.value)}
+                                                disabled={answerSubmitted}
+                                                className="w-5 h-5 text-blue-600 mr-4 focus:ring-blue-500" />
+                                            <span className="text-lg">{option}</span>
+                                        </label>
+                                    );
+                                })}
+                            </div>
+                            {!answerSubmitted && (
+                                <div className="mt-8 flex justify-end">
+                                    <button type="submit" disabled={!selectedOption}
+                                        className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold py-3 px-8 rounded-lg shadow transition duration-200">
+                                        Check Answer
+                                    </button>
+                                </div>
+                            )}
+                        </form>
+
+                        {answerSubmitted && (
+                            <div className="fade-in mt-6">
+                                <div className={`p-5 rounded-lg border-l-4 mb-6 ${isCorrect ? 'bg-green-50 border-green-500' : 'bg-red-50 border-red-500'}`}>
+                                    <h4 className={`font-bold mb-2 ${isCorrect ? 'text-green-800' : 'text-red-800'}`}>
+                                        {isCorrect ? 'Correct!' : `Incorrect. The correct answer is '${question.answer}'.`}
+                                    </h4>
+                                    <p className="text-gray-700 text-sm leading-relaxed">{question.explanation}</p>
+                                </div>
+                                <button onClick={() => {
+                                    if (currentQuestionIndex < quizData.length - 1) {
+                                        setSelectedOption(""); setIsCorrect(null); setAnswerSubmitted(false);
+                                        setCurrentQuestionIndex(prev => prev + 1);
+                                    } else {
+                                        setAppState('p2');
+                                    }
+                                }} className="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 rounded-lg shadow transition duration-200">
+                                    {currentQuestionIndex < quizData.length - 1 ? 'Next Question' : 'Continue to Part 2'}
+                                </button>
+                            </div>
+                        )}
                     </div>
                 );
-            }
+            };
 
-            if (showResults) {
-                const percentage = Math.round((score / quizData.length) * 100);
+            /* ── PART 2 ── */
+            const renderPart2 = () => (
+                <div className="p-6 md:p-8 fade-in">
+                    <h2 className="text-sm uppercase tracking-widest text-blue-500 font-bold mb-2">Part 2: Strategic Analysis</h2>
+                    <p className="mb-6 text-gray-600">Read the excerpt. Match the numbered verbs to their grammatical function from the legend below.</p>
+
+                    <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg mb-6">
+                        <ul className="space-y-2 text-sm text-blue-900">
+                            {part2Data.options.map(opt => (
+                                <li key={opt.id}><strong>{opt.id}.</strong> {opt.text}</li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div className="text-lg leading-loose text-gray-800 bg-gray-50 p-6 rounded-lg border border-gray-200 mb-8">
+                        "By the time the merger was finalized, the two teams <strong>(1) had been negotiating</strong>
+                        <select disabled={p2Submitted} value={p2Answers[1]} onChange={(e) => setP2Answers({...p2Answers, 1: e.target.value})} className="mx-2 p-1 border rounded bg-white text-sm focus:outline-none focus:border-blue-500">
+                            <option value=""></option>{part2Data.options.map(o => <option key={o.id} value={o.id}>{o.id}</option>)}
+                        </select>
+                        for over fourteen months. Initially, we <strong>(2) were going to launch</strong>
+                        <select disabled={p2Submitted} value={p2Answers[2]} onChange={(e) => setP2Answers({...p2Answers, 2: e.target.value})} className="mx-2 p-1 border rounded bg-white text-sm focus:outline-none focus:border-blue-500">
+                            <option value=""></option>{part2Data.options.map(o => <option key={o.id} value={o.id}>{o.id}</option>)}
+                        </select>
+                        the joint platform in Q3, but technical hurdles surfaced. Currently, the R&D department <strong>(3) is finalizing</strong>
+                        <select disabled={p2Submitted} value={p2Answers[3]} onChange={(e) => setP2Answers({...p2Answers, 3: e.target.value})} className="mx-2 p-1 border rounded bg-white text-sm focus:outline-none focus:border-blue-500">
+                            <option value=""></option>{part2Data.options.map(o => <option key={o.id} value={o.id}>{o.id}</option>)}
+                        </select>
+                        the beta version. We anticipate that by the end of next year, we <strong>(4) will have captured</strong>
+                        <select disabled={p2Submitted} value={p2Answers[4]} onChange={(e) => setP2Answers({...p2Answers, 4: e.target.value})} className="mx-2 p-1 border rounded bg-white text-sm focus:outline-none focus:border-blue-500">
+                            <option value=""></option>{part2Data.options.map(o => <option key={o.id} value={o.id}>{o.id}</option>)}
+                        </select>
+                        15% of the regional market share. If the board <strong>(5) had approved</strong>
+                        <select disabled={p2Submitted} value={p2Answers[5]} onChange={(e) => setP2Answers({...p2Answers, 5: e.target.value})} className="mx-2 p-1 border rounded bg-white text-sm focus:outline-none focus:border-blue-500">
+                            <option value=""></option>{part2Data.options.map(o => <option key={o.id} value={o.id}>{o.id}</option>)}
+                        </select>
+                        the initial budget sooner, we would likely be further ahead in the integration process."
+                    </div>
+
+                    {!p2Submitted ? (
+                        <button
+                            disabled={Object.values(p2Answers).some(v => v === '')}
+                            onClick={() => {
+                                let score = 0;
+                                Object.keys(part2Data.answers).forEach(key => {
+                                    if (p2Answers[key] === part2Data.answers[key]) score++;
+                                });
+                                setScoreP2(score);
+                                setP2Submitted(true);
+                            }}
+                            className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 text-white font-bold py-3 rounded-lg shadow"
+                        >
+                            Submit Answers
+                        </button>
+                    ) : (
+                        <div className="fade-in">
+                            <div className="bg-green-50 border border-green-200 p-4 rounded-lg mb-6 text-green-800">
+                                You scored <strong>{scoreP2} / 5</strong> on this section.
+                                <br/><span className="text-sm mt-2 block">Correct Answers: 1-C, 2-A, 3-E, 4-D, 5-B</span>
+                            </div>
+                            <button onClick={() => setAppState('p3')} className="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 rounded-lg shadow">
+                                Continue to Part 3
+                            </button>
+                        </div>
+                    )}
+                </div>
+            );
+
+            /* ── PART 3 ── */
+            const renderPart3 = () => (
+                <div className="p-6 md:p-8 fade-in">
+                    <h2 className="text-sm uppercase tracking-widest text-blue-500 font-bold mb-2">Part 3: Quarterly Update</h2>
+                    <p className="mb-6 text-gray-600">Complete the memo by typing the correct form of the verb in brackets.</p>
+
+                    <div className="text-lg leading-loose text-gray-800 bg-gray-50 p-6 rounded-lg border border-gray-200 mb-8 font-serif">
+                        <p className="mb-4"><strong>To:</strong> All Staff<br/><strong>Subject:</strong> Q3 Performance and Future Outlook</p>
+                        <p className="mb-4">
+                            I am writing to update you on our progress. Since we pivoted to a remote-first model last year, our productivity (1)
+                            <input disabled={p3Submitted} type="text" className={`mx-2 p-1 w-36 bg-transparent ${p3Submitted ? (checkTextAnswer(p3Answers[1], part3Data[0].answers) ? 'text-green-600 border-green-500' : 'text-red-600 border-red-500') : ''}`} value={p3Answers[1]} onChange={e => setP3Answers({...p3Answers, 1: e.target.value})} placeholder="(increase)" />
+                            steadily.
+                        </p>
+                        <p className="mb-4">
+                            Last month, while the marketing team (2)
+                            <input disabled={p3Submitted} type="text" className={`mx-2 p-1 w-36 bg-transparent ${p3Submitted ? (checkTextAnswer(p3Answers[2], part3Data[1].answers) ? 'text-green-600 border-green-500' : 'text-red-600 border-red-500') : ''}`} value={p3Answers[2]} onChange={e => setP3Answers({...p3Answers, 2: e.target.value})} placeholder="(conduct)" />
+                            the consumer survey, they discovered a significant gap in the mid-range market. We (3)
+                            <input disabled={p3Submitted} type="text" className={`mx-2 p-1 w-32 bg-transparent ${p3Submitted ? (checkTextAnswer(p3Answers[3], part3Data[2].answers) ? 'text-green-600 border-green-500' : 'text-red-600 border-red-500') : ''}`} value={p3Answers[3]} onChange={e => setP3Answers({...p3Answers, 3: e.target.value})} placeholder="(realize)" />
+                            then that our previous strategy (4)
+                            <input disabled={p3Submitted} type="text" className={`mx-2 p-1 w-36 bg-transparent ${p3Submitted ? (checkTextAnswer(p3Answers[4], part3Data[3].answers) ? 'text-green-600 border-green-500' : 'text-red-600 border-red-500') : ''}`} value={p3Answers[4]} onChange={e => setP3Answers({...p3Answers, 4: e.target.value})} placeholder="(overlook)" />
+                            a key demographic for years.
+                        </p>
+                        <p className="mb-4">
+                            Looking ahead, we have an ambitious roadmap. By the time the annual gala takes place in December, our lead developers (5)
+                            <input disabled={p3Submitted} type="text" className={`mx-2 p-1 w-48 bg-transparent ${p3Submitted ? (checkTextAnswer(p3Answers[5], part3Data[4].answers) ? 'text-green-600 border-green-500' : 'text-red-600 border-red-500') : ''}`} value={p3Answers[5]} onChange={e => setP3Answers({...p3Answers, 5: e.target.value})} placeholder="(work)" />
+                            on the 'Aegis' project for a full year. We (6)
+                            <input disabled={p3Submitted} type="text" className={`mx-2 p-1 w-32 bg-transparent ${p3Submitted ? (checkTextAnswer(p3Answers[6], part3Data[5].answers) ? 'text-green-600 border-green-500' : 'text-red-600 border-red-500') : ''}`} value={p3Answers[6]} onChange={e => setP3Answers({...p3Answers, 6: e.target.value})} placeholder="(hope)" />
+                            to release the patch yesterday, but a server lag forced a delay.
+                        </p>
+                        <p>
+                            It is vital that everyone (7)
+                            <input disabled={p3Submitted} type="text" className={`mx-2 p-1 w-28 bg-transparent ${p3Submitted ? (checkTextAnswer(p3Answers[7], part3Data[6].answers) ? 'text-green-600 border-green-500' : 'text-red-600 border-red-500') : ''}`} value={p3Answers[7]} onChange={e => setP3Answers({...p3Answers, 7: e.target.value})} placeholder="(remain)" />
+                            focused during this transition. If we (8)
+                            <input disabled={p3Submitted} type="text" className={`mx-2 p-1 w-28 bg-transparent ${p3Submitted ? (checkTextAnswer(p3Answers[8], part3Data[7].answers) ? 'text-green-600 border-green-500' : 'text-red-600 border-red-500') : ''}`} value={p3Answers[8]} onChange={e => setP3Answers({...p3Answers, 8: e.target.value})} placeholder="(stay)" />
+                            the course, I am confident we will exceed our targets.
+                        </p>
+                    </div>
+
+                    {!p3Submitted ? (
+                        <button
+                            disabled={Object.values(p3Answers).some(v => v.trim() === '')}
+                            onClick={() => {
+                                let score = 0;
+                                part3Data.forEach(item => { if (checkTextAnswer(p3Answers[item.id], item.answers)) score++; });
+                                setScoreP3(score);
+                                setP3Submitted(true);
+                            }}
+                            className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 text-white font-bold py-3 rounded-lg shadow"
+                        >
+                            Submit Answers
+                        </button>
+                    ) : (
+                        <div className="fade-in">
+                            <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg mb-6 text-blue-900">
+                                You scored <strong>{scoreP3} / 8</strong> on this section.
+                                <ul className="text-sm mt-2 grid grid-cols-2 gap-2">
+                                    {part3Data.map(item => <li key={item.id}>({item.id}) {item.answers[0]}</li>)}
+                                </ul>
+                            </div>
+                            <button onClick={() => setAppState('p4')} className="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 rounded-lg shadow">
+                                Continue to Part 4
+                            </button>
+                        </div>
+                    )}
+                </div>
+            );
+
+            /* ── PART 4 ── */
+            const renderPart4 = () => (
+                <div className="p-6 md:p-8 fade-in">
+                    <h2 className="text-sm uppercase tracking-widest text-blue-500 font-bold mb-2">Part 4: The Editing Suite</h2>
+                    <p className="mb-6 text-gray-600">The following email contains four significant tense errors (highlighted). Provide the correct verb phrase for each.</p>
+
+                    <div className="bg-yellow-50 p-6 rounded-lg border border-yellow-200 mb-8 font-serif text-gray-800 leading-relaxed italic">
+                        "Dear Mr. Vance,<br/><br/>
+                        <span className="bg-yellow-200 px-1 font-bold">[1] I write</span> to you regarding the unexpected stock shortages we experienced last week across our flagship stores. Our inventory management team <span className="bg-yellow-200 px-1 font-bold">[2] is monitoring</span> the supply levels of the 'Autumn Essentials' line since the launch, and the depletion rates are alarming. Before we finalized the initial purchase order last quarter, I thought <span className="bg-yellow-200 px-1 font-bold">[3] we are agreeing</span> on a contingency volume of 15% to cover seasonal spikes.<br/><br/>
+                        However, reviewing the manifests now, it appears the buffer stock was never dispatched. Please let me know when <span className="bg-yellow-200 px-1 font-bold">[4] you will have been ready</span> to organize an emergency shipment to rectify this.<br/><br/>
+                        Best regards,<br/>Elena Rostova"
+                    </div>
+
+                    <div className="grid gap-4 mb-8">
+                        {part4Data.map(item => (
+                            <div key={item.id} className="flex items-center bg-gray-50 p-3 rounded border">
+                                <span className="font-bold text-gray-700 w-1/3 text-sm">Error [{item.id}]: "{item.error}"</span>
+                                <span className="mx-2 text-gray-400">→</span>
+                                <input
+                                    type="text"
+                                    disabled={p4Submitted}
+                                    placeholder="Type correction..."
+                                    className={`flex-1 p-2 bg-transparent border-b-2 focus:outline-none ${p4Submitted ? (checkTextAnswer(p4Answers[item.id], item.answers) ? 'text-green-600 border-green-500' : 'text-red-600 border-red-500') : 'border-gray-300 focus:border-blue-500'}`}
+                                    value={p4Answers[item.id]}
+                                    onChange={e => setP4Answers({...p4Answers, [item.id]: e.target.value})}
+                                />
+                            </div>
+                        ))}
+                    </div>
+
+                    {!p4Submitted ? (
+                        <button
+                            disabled={Object.values(p4Answers).some(v => v.trim() === '')}
+                            onClick={() => {
+                                let score = 0;
+                                part4Data.forEach(item => { if (checkTextAnswer(p4Answers[item.id], item.answers)) score++; });
+                                setScoreP4(score);
+                                setP4Submitted(true);
+                            }}
+                            className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 text-white font-bold py-3 rounded-lg shadow"
+                        >
+                            Submit Corrections
+                        </button>
+                    ) : (
+                        <div className="fade-in">
+                            <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg mb-6 text-blue-900">
+                                You scored <strong>{scoreP4} / 4</strong> on this section.
+                                <ul className="text-sm mt-2 space-y-1">
+                                    {part4Data.map(item => (
+                                        <li key={item.id}>[{item.id}] Expected: <span className="font-semibold">{item.answers[0]}</span></li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <button onClick={finishAssessment} className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg shadow">
+                                Finish Assessment &amp; Download Results
+                            </button>
+                        </div>
+                    )}
+                </div>
+            );
+
+            /* ── RESULTS ── */
+            const renderResults = () => {
+                const totalScore = scoreP1 + scoreP2 + scoreP3 + scoreP4;
+                const maxScore   = 37;
+                const percentage = Math.round((totalScore / maxScore) * 100);
                 let message = "";
-                if (percentage === 100) message = "Flawless! You have mastered advanced tenses.";
-                else if (percentage >= 80) message = "Excellent work! Solid grasp of complex grammar.";
-                else if (percentage >= 50) message = "Good effort. Review the explanations to improve.";
-                else message = "Keep practicing! These are challenging concepts.";
+                if (percentage >= 90) message = "Exceptional! You possess native-level mastery of business English tenses.";
+                else if (percentage >= 75) message = "Great job! You have a very strong command of advanced grammar.";
+                else if (percentage >= 50) message = "Good effort. Review the specific sections where you lost points.";
+                else message = "Keep practicing! These are challenging concepts intended to push your limits.";
 
-                const handleManualDownload = () => {
-                    const finalScore = answerLog.filter(a => a.correct).length;
-                    const txt = buildTxtContent(answerLog, finalScore, TOTAL_TIME, timeLeft);
-                    const ts  = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-                    triggerDownload(txt, `quiz_results_${ts}.txt`);
-                };
+                const handleManualDownload = () => downloadResults(timeLeft);
 
                 return (
-                    <div className="bg-white rounded-xl shadow-lg p-8 text-center fade-in">
-                        <h2 className="text-3xl font-bold mb-2">Quiz Complete!</h2>
+                    <div className="bg-white rounded-xl shadow-lg p-8 text-center fade-in max-w-2xl mx-auto">
+                        <h2 className="text-3xl font-bold mb-2 text-gray-800">Assessment Complete!</h2>
 
                         {timeLeft === 0 && (
                             <p className="text-red-500 font-semibold mb-4 bg-red-50 py-2 rounded">Time's Up!</p>
                         )}
 
                         <div className="my-8 relative flex justify-center items-center">
-                            <svg className="w-40 h-40 transform -rotate-90">
-                                <circle cx="80" cy="80" r="70" stroke="currentColor" strokeWidth="12" fill="transparent" className="text-gray-200" />
-                                <circle
-                                    cx="80" cy="80" r="70"
-                                    stroke="currentColor" strokeWidth="12" fill="transparent"
-                                    strokeDasharray={440}
-                                    strokeDashoffset={440 - (440 * percentage) / 100}
-                                    className={`${percentage >= 80 ? "text-green-500" : percentage >= 50 ? "text-yellow-500" : "text-red-500"} transition-all duration-1000 ease-out`}
+                            <svg className="w-48 h-48 transform -rotate-90">
+                                <circle cx="96" cy="96" r="85" stroke="currentColor" strokeWidth="16" fill="transparent" className="text-gray-200" />
+                                <circle cx="96" cy="96" r="85" stroke="currentColor" strokeWidth="16" fill="transparent"
+                                    strokeDasharray={534} strokeDashoffset={534 - (534 * percentage) / 100}
+                                    className={`${percentage >= 75 ? 'text-green-500' : percentage >= 50 ? 'text-yellow-500' : 'text-red-500'} transition-all duration-1000 ease-out`}
                                 />
                             </svg>
-                            <span className="absolute text-4xl font-bold text-gray-700">{percentage}%</span>
+                            <div className="absolute flex flex-col items-center">
+                                <span className="text-5xl font-bold text-gray-700">{percentage}%</span>
+                                <span className="text-sm text-gray-500 font-semibold mt-1">TOTAL</span>
+                            </div>
                         </div>
 
-                        <p className="text-xl mb-2">You scored <span className="font-bold text-blue-600">{score}</span> out of {quizData.length}</p>
+                        <div className="bg-gray-50 p-6 rounded-lg mb-6 text-left grid grid-cols-2 gap-4">
+                            <div className="border-b pb-2"><strong>Part 1 (MCQ):</strong> {scoreP1} / 20</div>
+                            <div className="border-b pb-2"><strong>Part 2 (Analysis):</strong> {scoreP2} / 5</div>
+                            <div className="border-b pb-2"><strong>Part 3 (Memo):</strong> {scoreP3} / 8</div>
+                            <div className="border-b pb-2"><strong>Part 4 (Editing):</strong> {scoreP4} / 4</div>
+                        </div>
+
+                        <p className="text-xl mb-2">Final Score: <span className="font-bold text-blue-600">{totalScore}</span> out of {maxScore}</p>
                         <p className="text-gray-600 mb-6 italic">{message}</p>
 
                         {/* Download notice */}
@@ -357,123 +679,74 @@
                         </div>
 
                         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                            <button
-                                onClick={handleManualDownload}
-                                className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full shadow-md transition duration-300 flex items-center justify-center gap-2"
-                            >
+                            <button onClick={handleManualDownload}
+                                className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full shadow-md transition duration-300 flex items-center justify-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                                     <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
                                 </svg>
                                 Download Results Again
                             </button>
-                            <button
-                                onClick={restartQuiz}
-                                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full shadow-md transition duration-300"
-                            >
-                                Try Again
+                            <button onClick={restartQuiz}
+                                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full shadow-md transition duration-300">
+                                Restart Assessment
                             </button>
                         </div>
                     </div>
                 );
-            }
+            };
 
-            /* ── Question screen ── */
-            const question          = quizData[currentQuestionIndex];
-            const progressPercentage = (currentQuestionIndex / quizData.length) * 100;
-            const timePercentage    = (timeLeft / TOTAL_TIME) * 100;
+            /* ── PROGRESS & TIMER BAR ── */
+            let progressPercentage = 0;
+            if (appState === 'p1')      progressPercentage = (currentQuestionIndex / quizData.length) * 40;
+            else if (appState === 'p2') progressPercentage = 50;
+            else if (appState === 'p3') progressPercentage = 70;
+            else if (appState === 'p4') progressPercentage = 90;
+            else if (appState === 'results') progressPercentage = 100;
 
-            let timerColorClass = "bg-blue-500";
-            if (timeLeft < 60) timerColorClass = "bg-yellow-500";
-            if (timeLeft < 15) timerColorClass = "pulse-danger";
+            const timePercentage = (timeLeft / TOTAL_TIME) * 100;
+            let timerColorClass = 'bg-blue-500';
+            if (timeLeft < 300) timerColorClass = 'bg-yellow-500';
+            if (timeLeft < 60)  timerColorClass = 'pulse-danger';
 
             return (
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden fade-in">
-                    {/* Header */}
-                    <div className="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-                        <div className="font-semibold text-gray-600 text-sm">
-                            Question {currentQuestionIndex + 1} of {quizData.length}
-                        </div>
-                        <div className={`font-mono font-bold text-lg px-3 py-1 rounded-md ${timeLeft < 15 ? "text-red-600 bg-red-100" : "text-gray-700 bg-gray-200"}`}>
-                            {formatTime(timeLeft)}
-                        </div>
-                    </div>
-
-                    {/* Timer bar */}
-                    <div className="w-full h-1.5 bg-gray-200">
-                        <div className={`h-full ${timerColorClass} progress-bar-transition`} style={{ width: `${timePercentage}%` }}></div>
-                    </div>
-
-                    <div className="p-6 md:p-8">
-                        {/* Question */}
-                        <h2 className="text-xl md:text-2xl font-semibold mb-8 text-gray-800 leading-relaxed min-h-[4rem]">
-                            {question.question.split("________").map((part, index, array) => (
-                                <React.Fragment key={index}>
-                                    {part}
-                                    {index !== array.length - 1 && (
-                                        <span className="inline-block border-b-2 border-gray-400 w-32 mx-2"></span>
-                                    )}
-                                </React.Fragment>
-                            ))}
-                        </h2>
-
-                        {/* Input */}
-                        <form onSubmit={handleAnswerSubmit} className="mb-8">
-                            <div className="flex flex-col sm:flex-row gap-4">
-                                <input
-                                    type="text"
-                                    value={userAnswer}
-                                    onChange={(e) => setUserAnswer(e.target.value)}
-                                    disabled={answerSubmitted}
-                                    placeholder="Type the correct verb form..."
-                                    className={`flex-grow px-4 py-3 text-lg bg-gray-50 border-t-0 border-l-0 border-r-0 rounded-t-md focus:bg-white transition-colors
-                                        ${answerSubmitted
-                                            ? isCorrect
-                                                ? "border-b-green-500 bg-green-50 text-green-800"
-                                                : "border-b-red-500 bg-red-50 text-red-800"
-                                            : ""
-                                        }`}
-                                    autoComplete="off"
-                                    autoFocus
-                                />
-                                {!answerSubmitted && (
-                                    <button
-                                        type="submit"
-                                        disabled={!userAnswer.trim()}
-                                        className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold py-3 px-8 rounded-lg shadow transition duration-200"
-                                    >
-                                        Check
-                                    </button>
-                                )}
+                <div className="w-full max-w-3xl mx-auto">
+                    {appState !== 'intro' && appState !== 'results' && (
+                        <div className="bg-white rounded-t-xl shadow-sm overflow-hidden mb-1">
+                            <div className="bg-gray-50 px-6 py-4 flex justify-between items-center">
+                                <div className="font-bold text-gray-700 tracking-wide uppercase text-sm">
+                                    {appState === 'p1' ? `Part 1: Q${currentQuestionIndex + 1}/${quizData.length}` :
+                                     appState === 'p2' ? 'Part 2: Analysis' :
+                                     appState === 'p3' ? 'Part 3: Memo' : 'Part 4: Editing'}
+                                </div>
+                                <div className={`font-mono font-bold text-lg px-3 py-1 rounded-md ${timeLeft < 60 ? 'text-red-600 bg-red-100' : 'text-gray-700 bg-gray-200'}`}>
+                                    {formatTime(timeLeft)}
+                                </div>
                             </div>
-                        </form>
-
-                        {/* Feedback */}
-                        <div className={`transition-all duration-500 ease-in-out overflow-hidden ${answerSubmitted ? "max-h-60 opacity-100 mt-6" : "max-h-0 opacity-0"}`}>
-                            <div className={`p-5 rounded-lg border-l-4 mb-6 ${isCorrect ? "bg-green-50 border-green-500" : "bg-red-50 border-red-500"}`}>
-                                <h4 className={`font-bold mb-2 ${isCorrect ? "text-green-800" : "text-red-800"}`}>
-                                    {isCorrect ? "Correct!" : `Incorrect. The correct answer is '${question.answer}'.`}
-                                </h4>
-                                <p className="text-gray-700 text-sm leading-relaxed">{question.explanation}</p>
+                            <div className="w-full h-1.5 bg-gray-200">
+                                <div className={`h-full ${timerColorClass} progress-bar-transition`} style={{ width: `${timePercentage}%` }}></div>
                             </div>
-
-                            <button
-                                onClick={nextQuestion}
-                                className="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 rounded-lg shadow transition duration-200"
-                            >
-                                {currentQuestionIndex < quizData.length - 1 ? "Next Question" : "View Results"}
-                            </button>
                         </div>
-                    </div>
+                    )}
 
-                    {/* Overall progress bar */}
-                    <div className="w-full h-1 bg-gray-100">
-                        <div className="h-full bg-green-400 transition-all duration-500" style={{ width: `${progressPercentage}%` }}></div>
+                    <div className="bg-white rounded-xl shadow-lg overflow-hidden w-full">
+                        {appState === 'intro'   && renderIntro()}
+                        {appState === 'p1'      && renderPart1()}
+                        {appState === 'p2'      && renderPart2()}
+                        {appState === 'p3'      && renderPart3()}
+                        {appState === 'p4'      && renderPart4()}
+                        {appState === 'results' && renderResults()}
+
+                        {appState !== 'intro' && appState !== 'results' && (
+                            <div className="w-full h-1 bg-gray-100">
+                                <div className="h-full bg-green-400 transition-all duration-500" style={{ width: `${progressPercentage}%` }}></div>
+                            </div>
+                        )}
                     </div>
                 </div>
             );
         };
 
-        const root = ReactDOM.createRoot(document.getElementById("root"));
+        const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>
 </body>
